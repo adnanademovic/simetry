@@ -11,6 +11,7 @@ Currently supported sims:
 * Assetto Corsa
 * Assetto Corsa Competizione
 * rFactor 2 (extra steps for enabling described below)
+* Le Mans Ultimate (extra steps for enabling described below)
 * DiRT Rally 2.0
 * Euro Truck Simulator 2 (extra steps for enabling described below)
 * American Truck Simulator (extra steps for enabling described below)
@@ -38,6 +39,11 @@ present there, you can use the interface of the individual sims.
 ### rFactor 2
 
 Requires adding the DLLs from https://github.com/TheIronWolfModding/rF2SharedMemoryMapPlugin.
+
+### Le Mans Ultimate
+
+Uses the built-in shared memory interface (`LMU_Data`) available since LMU 1.0, no plugin required.
+Make sure "Enable Plugins" is turned on in the in-game Settings -> Gameplay page.
 
 ### Euro Truck Simulator 2 and American Truck Simulator
 
