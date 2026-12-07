@@ -11,6 +11,7 @@ pub mod dirt_rally_2;
 #[cfg(feature = "unstable_generic_http_client")]
 pub mod generic_http;
 pub mod iracing;
+pub mod le_mans_ultimate;
 #[cfg(feature = "with_r3e")]
 pub mod raceroom_racing_experience;
 mod racing_flags;
@@ -79,6 +80,7 @@ impl SimetryConnectionBuilder {
         #[cfg(not(feature = "with_r3e"))]
             let raceroom_racing_experience_future = never_resolved();
         let rfactor_2_future = rfactor_2::Client::connect();
+        let le_mans_ultimate_future = le_mans_ultimate::Client::connect(retry_delay);
         let dirt_rally_2_future =
             dirt_rally_2::Client::connect(&self.dirt_rally_2_uri, retry_delay);
         #[cfg(feature = "unstable_generic_http_client")]
@@ -97,6 +99,7 @@ impl SimetryConnectionBuilder {
             x = assetto_corsa_competizione_future => Box::new(x),
             x = raceroom_racing_experience_future => Box::new(x),
             x = rfactor_2_future => Box::new(x),
+            x = le_mans_ultimate_future => Box::new(x),
             x = dirt_rally_2_future => Box::new(x),
             x = generic_http_future => Box::new(x),
             x = truck_simulator_future => Box::new(x),
